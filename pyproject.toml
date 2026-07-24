@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-copilot"
+version = "0.1.0"
+description = "AI-powered desktop copilot for ecommerce entrepreneurs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [
+    { name = "German Luque" }
+]
+keywords = [
+    "ai",
+    "claude",
+    "desktop",
+    "ecommerce",
+    "shopify",
+    "tiktok-shop",
+    "copilot"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: MacOS X",
+    "Intended Audience :: End Users/Desktop",
+    "License :: Other/Proprietary License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+dependencies = [
+    "anthropic>=0.64.0",
+    "PySide6>=6.9.0",
+    "python-dotenv>=1.1.1"
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=25.1.0",
+    "ruff>=0.12.0"
+]
+
+[project.scripts]
+jarvis = "src.main:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+]
